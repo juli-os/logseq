@@ -22,6 +22,12 @@
 ;; when it launches (when pro plan launches) it should be removed
 (def ENABLE-SETTINGS-ACCOUNT-TAB false)
 
+;; optional auth gate for self-hosted deployments: when non-empty, init
+;; redirects visitors without a refresh-token in localStorage to this URL
+;; before the app boots (wired to LOGSEQ_LOGIN_GATE_URL in shadow-cljs.edn;
+;; empty default keeps stock behavior unchanged)
+(goog-define LOGIN-GATE-URL "")
+
 (def COGNITO-CLIENT-ID cognito-config/COGNITO-CLIENT-ID)
 (def OAUTH-DOMAIN cognito-config/OAUTH-DOMAIN)
 

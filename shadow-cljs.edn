@@ -45,7 +45,9 @@
                           logseq.common.cognito-config/OAUTH-DOMAIN #shadow/env ["LOGSEQ_OAUTH_DOMAIN" "logseq-prod.auth.us-east-1.amazoncognito.com"]
                           logseq.common.cognito-config/COGNITO-CLIENT-ID #shadow/env ["LOGSEQ_COGNITO_CLIENT_ID" "69cs1lgme7p8kbgld8n5kseii6"]
                           logseq.common.cognito-config/CLI-COGNITO-CLIENT-ID #shadow/env ["LOGSEQ_CLI_COGNITO_CLIENT_ID" "69cs1lgme7p8kbgld8n5kseii6"]
-                          logseq.common.cognito-config/OAUTH-SCOPE #shadow/env ["LOGSEQ_OAUTH_SCOPE" "email openid phone"]}
+                          logseq.common.cognito-config/OAUTH-SCOPE #shadow/env ["LOGSEQ_OAUTH_SCOPE" "email openid phone"]
+                          ;; optional login gate for self-hosted web deployments
+                          frontend.config/LOGIN-GATE-URL #shadow/env ["LOGSEQ_LOGIN_GATE_URL" ""]}
 
         :devtools {:before-load frontend.core/stop          ;; before live-reloading any code call this function
                    :after-load frontend.core/start          ;; after live-reloading finishes call this function

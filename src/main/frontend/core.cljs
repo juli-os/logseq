@@ -87,6 +87,13 @@
   ;; so it is available even in :advanced release builds
 
   ;; (setup-entity-profile!)
+  (when (seq config/LOGIN-GATE-URL)
+    ;; self-hosted deployments gate the app behind their own login page;
+    ;; the app's clear-tokens writes an empty string, so treat both
+    ;; null and "" as "not logged in"
+    (let [refresh-token (js/localStorage.getItem "refresh-token")]
+      (when (or (nil? refresh-token) (= "" refresh-token))
+        (.replace (.-location js/window) config/LOGIN-GATE-URL))))
   (runtime-globals/install!)
   (log/info ::init "App started")
   (handler/start! start))
