@@ -502,11 +502,15 @@
   (async/go
     (let [session (state/get-state :auth/graph-session)
           result (async/<! (user-handler/<user-info user-handler/remoteapi))]
-      (when (and session (= session (state/get-state :auth/graph-session)) (map? result))
-        (state/set-user-info! result)
-        (when-let [uid (user-handler/user-uuid)]
-          (sentry-event/set-user! uid)
-          (ensure-user-rsa-keys-if-possible!))
+      (when (and session (= session (state/get-state :auth/graph-session)))
+        (when (map? result)
+          (state/set-user-info! result)
+          (when-let [uid (user-handler/user-uuid)]
+            (sentry-event/set-user! uid)
+            (ensure-user-rsa-keys-if-possible!)))
+        ;; user-info hits the official Logseq API and fails (e.g. 401) for
+        ;; accounts from a self-hosted OIDC provider; still fetch the remote
+        ;; graph list so sync can start without the official account
         (when (user-handler/can-list-remote-graphs?)
           (async/<! (p->c (rtc-handler/<get-remote-graphs)))
           (when (= session (state/get-state :auth/graph-session))
