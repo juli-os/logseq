@@ -204,8 +204,13 @@
           (and (<= 400 (:status resp))
                (> 500 (:status resp)))
           ;; invalid refresh-token
+          ;; some OIDC providers (e.g. Dex) answer an expired or already-rotated
+          ;; refresh token with 400 invalid_request instead of invalid_grant;
+          ;; treat both as "token unusable" so clear-tokens runs and the app
+          ;; returns to the logged-out state instead of retrying forever
           (let [invalid-grant? (and (= 400 (:status resp))
-                                    (= (:error (:body resp)) "invalid_grant"))]
+                                    (contains? #{"invalid_grant" "invalid_request"}
+                                               (:error (:body resp))))]
             (prn :debug :refresh-token-failed
                  :status (:status resp))
             (when invalid-grant?
