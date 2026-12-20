@@ -39,7 +39,13 @@
                           frontend.modules.instrumentation.sentry/SENTRY-DSN #shadow/env "LOGSEQ_SENTRY_DSN"
                           frontend.modules.instrumentation.posthog/POSTHOG-TOKEN #shadow/env "LOGSEQ_POSTHOG_TOKEN"
                           frontend.config/ENABLE-PLUGINS #shadow/env ["ENABLE_PLUGINS" :as :bool :default true]
-                          frontend.config/ENABLE-DB-SYNC-LOCAL #shadow/env ["ENABLE_DB_SYNC_LOCAL" :as :bool :default false]}
+                          frontend.config/ENABLE-DB-SYNC-LOCAL #shadow/env ["ENABLE_DB_SYNC_LOCAL" :as :bool :default false]
+                          ;; OIDC provider overrides for self-hosted deployments;
+                          ;; defaults are the official values so stock builds are unchanged
+                          logseq.common.cognito-config/OAUTH-DOMAIN #shadow/env ["LOGSEQ_OAUTH_DOMAIN" "logseq-prod.auth.us-east-1.amazoncognito.com"]
+                          logseq.common.cognito-config/COGNITO-CLIENT-ID #shadow/env ["LOGSEQ_COGNITO_CLIENT_ID" "69cs1lgme7p8kbgld8n5kseii6"]
+                          logseq.common.cognito-config/CLI-COGNITO-CLIENT-ID #shadow/env ["LOGSEQ_CLI_COGNITO_CLIENT_ID" "69cs1lgme7p8kbgld8n5kseii6"]
+                          logseq.common.cognito-config/OAUTH-SCOPE #shadow/env ["LOGSEQ_OAUTH_SCOPE" "email openid phone"]}
 
         :devtools {:before-load frontend.core/stop          ;; before live-reloading any code call this function
                    :after-load frontend.core/start          ;; after live-reloading finishes call this function
